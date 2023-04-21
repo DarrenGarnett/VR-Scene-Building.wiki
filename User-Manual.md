@@ -1,0 +1,148 @@
+
+# Scene Builder User Manual #
+
+## Example input text file: ##
+![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/example_text_file.png)
+
+The first, capitalized parameters in each command are the built-in keywords that the program recognizes. Additional parameters are specific to the function, and can vary in size. Please read the function documentation below for more information. Lines containing // will be ignored, as well as empty lines. Commands are sorted by time, and will be executed in that order.
+
+## Keyword documentation: ##
+* INCLUDE <filename\>
+    * Marks the given text file as a reference, allowing its function to be used with the CALL command
+    * NOTE: gets text file by name from Assets/Text Files folder
+    * Example: INCLUDE Reference.txt
+* FUNCTION <function name\>
+    * Marks the start of the function bounds
+    * Example: FUNCTION Main
+* END <function name\>
+    * Marks the end of the function bounds
+    * Example: END Main
+* TIME <value\>
+    * Marks the timestamp for all the commands 
+    * NOTE: Any command before the first TIME command will have a timestamp of 0
+    * Examples:
+        * TIME 1
+        * TIME 3.6
+* CREATE <object name, prefab name\> _<x position, y position, z position\>_
+    * NOTE: gets prefab by name from Assets/Resources/Prefabs folder
+    * Examples: 
+        * CREATE NewCar Car
+        * CREATE NewCar Car 0 0 5
+* DESTROY <object name\>
+    * Removes the first object with the given name from the scene
+    * Example: DESTROY NewCar
+* SETOBJECELL <object name, cell name, value(s)\>
+    * Sets the value of the specified cell to the specified value instantaneously
+    * valid cell names:
+        * Transform.position (x, y, z)
+            * Transform.position.x 
+            * Transform.position.y
+            * Transform.position.z
+        * Transform.rotation (x, y, z)
+            * Transform.rotation.x
+            * Transform.rotation.y
+            * Transform.rotation.z
+        * Transform.scale (x, y, z)
+            * Transform.scale.x OR length
+            * Transform.scale.y OR height
+            * Transform.scale.z OR width
+        * Renderer.material.color (r, g, b)
+            * NOTE: all values between 0 and 1, default is 1
+            * red
+            * green
+            * blue
+            * alpha OR transparency
+        * Animator
+            * NOTE: gets animator controller by name from Assets/Resources/Animators folder
+    * Examples:
+        * single value - SETOBJCELL Car Transform.rotation.y 90
+        * three values - SETOBJCELL Car Transform.rotation 90 90 90
+        * animator - SETOBJCELL Car Animator SpinOut
+* DYNUPDATECELL <object name, cell name, duration(seconds)\> FROM <initial value(s)\> TO <final value(s)\>
+    * Sets the value of the specified cell from the initial value to the final value over the duration
+    * valid cell names:
+        * Transform.position (x, y, z)
+            * Transform.position.x 
+            * Transform.position.y
+            * Transform.position.z
+        * Transform.rotation (x, y, z)
+            * Transform.rotation.x
+            * Transform.rotation.y
+            * Transform.rotation.z
+        * Transform.scale (x, y, z)
+            * Transform.scale.x OR length
+            * Transform.scale.y OR height
+            * Transform.scale.z OR width
+        * Renderer.material.color (r, g, b)
+            * NOTE: all values between 0 and 1, default is 1
+            * red
+            * green
+            * blue
+            * alpha OR transparency
+    * Examples:
+        * single value - DYNUPDATECELL Car Transform.position.x 2 FROM 0 TO 10
+        * three values - DYNUPDATECELL Car Transform.position 2 FROM 0 0 0 TO 10 5 0
+* MOVE <object name, path name, duration>
+    * Moves the specified object along the specified path, over the duration
+    * Example: MOVE NewCar CurvyPath 2
+* REMOVEFROMPATH <object name>
+    * Removes the specified object from the current path it is following
+    * Example: REMOVEFROMPATH NewCar
+* PAUSE
+    * Pauses the scene
+    * Clicking the resume UI button will allow the scene to continue playing.
+
+## Creating Path Segments ##
+To create a Path segment in the unity editor, we use Path Creator Assets by Sebastian Lague[1].
+
+![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/path_screenshot.png)
+
+1. Add a new object to the scene
+2. Apply Path Creator component to that object
+
+    a. The blue dots are the control points, which control the shape of the curve between two anchor points
+
+    b. The red dots are the anchor points, which control the length of the path
+
+    c. To extend or create more path you can press (Shift + left click) anywhere on the screen, or on an existing path to add another anchor points to that existing path
+
+    d. To remove or delete paths you can press (Ctrl + left click) at any anchor point to remove them.
+
+3. Path controller
+
+    ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/path_menu_screenshot.png)
+
+    When you open the path in the inspector window, it will display a menu of options:
+
+    a. Control Spacing: adjust the look of the path by controlling all the control points at the same time.
+
+    b. Closed Path: Checking off this path will create a close path all anchor points will be connected to another
+
+    c. Enable Transform: Will allow the path to be controlled by:
+
+      ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/transform_menu_screenshot.png)
+
+      * Move
+
+      * Rotate
+
+      * Scale
+
+Path segment concatenation using the PATH command has not been implemented yet.
+
+## Scene Controller ##
+* Camera:
+    * The main camera’s position can be controlled by the directional buttons in the bottom-right corner of the screen (or via the arrow keys or WASD keys on a computer), and its viewing angle can be adjusted by clicking/tapping and dragging along the screen.
+    * The “Reset Camera” button restores the camera’s default position and viewing angle.
+* Change Camera:
+    * Clicking this button will switch the camera to follow behind objects in the scene that have the “Player” tag applied to them. The camera will cycle through all such objects before returning to the main camera.
+* Pause/Resume:
+    * Clicking this button will toggle all animations in the scene between paused and playing states.
+* Playback Speed:
+    * Interacting with this will display a list of speeds. This will change the playback speed of the entire scene and all animations within it.
+* Slider:
+    * Adjusting the slider will control the timeline of the animation. The scene will always be unpaused after changing the time, and the scene will only change time once the slider is let go.
+
+### External Sources ###
+
+[1] Lague, S (2019) Bézier Path Creator asset package (Version 1.2) [Source Code]. [https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082](https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082)
