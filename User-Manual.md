@@ -1,98 +1,95 @@
-
-# Scene Builder User Manual #
-
-## Example input text file: ##
+# Example input text file: #
 ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/example_text_file.png)
 
 The first, capitalized parameters in each command are the built-in keywords that the program recognizes. Additional parameters are specific to the function, and can vary in size. Please read the function documentation below for more information. Lines containing // will be ignored, as well as empty lines. Commands are sorted by time, and will be executed in that order.
 
-## Keyword documentation: ##
-* INCLUDE <filename\>
-    * Marks the given text file as a reference, allowing its function to be used with the CALL command
-    * NOTE: gets text file by name from Assets/Text Files folder
-    * Example: INCLUDE Reference.txt
-* FUNCTION <function name\>
-    * Marks the start of the function bounds
-    * Example: FUNCTION Main
-* END <function name\>
-    * Marks the end of the function bounds
-    * Example: END Main
-* TIME <value\>
-    * Marks the timestamp for all the commands 
-    * NOTE: Any command before the first TIME command will have a timestamp of 0
-    * Examples:
-        * TIME 1
-        * TIME 3.6
-* CREATE <object name, prefab name\> _<x position, y position, z position\>_
-    * NOTE: gets prefab by name from Assets/Resources/Prefabs folder
-    * Examples: 
-        * CREATE NewCar Car
-        * CREATE NewCar Car 0 0 5
-* DESTROY <object name\>
-    * Removes the first object with the given name from the scene
-    * Example: DESTROY NewCar
-* SETOBJECELL <object name, cell name, value(s)\>
-    * Sets the value of the specified cell to the specified value instantaneously
-    * valid cell names:
-        * Transform.position (x, y, z)
-            * Transform.position.x 
-            * Transform.position.y
-            * Transform.position.z
-        * Transform.rotation (x, y, z)
-            * Transform.rotation.x
-            * Transform.rotation.y
-            * Transform.rotation.z
-        * Transform.scale (x, y, z)
-            * Transform.scale.x OR length
-            * Transform.scale.y OR height
-            * Transform.scale.z OR width
-        * Renderer.material.color (r, g, b)
-            * NOTE: all values between 0 and 1, default is 1
-            * red
-            * green
-            * blue
-            * alpha OR transparency
-        * Animator
-            * NOTE: gets animator controller by name from Assets/Resources/Animators folder
-    * Examples:
-        * single value - SETOBJCELL Car Transform.rotation.y 90
-        * three values - SETOBJCELL Car Transform.rotation 90 90 90
-        * animator - SETOBJCELL Car Animator SpinOut
-* DYNUPDATECELL <object name, cell name, duration(seconds)\> FROM <initial value(s)\> TO <final value(s)\>
-    * Sets the value of the specified cell from the initial value to the final value over the duration
-    * valid cell names:
-        * Transform.position (x, y, z)
-            * Transform.position.x 
-            * Transform.position.y
-            * Transform.position.z
-        * Transform.rotation (x, y, z)
-            * Transform.rotation.x
-            * Transform.rotation.y
-            * Transform.rotation.z
-        * Transform.scale (x, y, z)
-            * Transform.scale.x OR length
-            * Transform.scale.y OR height
-            * Transform.scale.z OR width
-        * Renderer.material.color (r, g, b)
-            * NOTE: all values between 0 and 1, default is 1
-            * red
-            * green
-            * blue
-            * alpha OR transparency
-    * Examples:
-        * single value - DYNUPDATECELL Car Transform.position.x 2 FROM 0 TO 10
-        * three values - DYNUPDATECELL Car Transform.position 2 FROM 0 0 0 TO 10 5 0
-* MOVE <object name, path name, duration>
-    * Moves the specified object along the specified path, over the duration
-    * Example: MOVE NewCar CurvyPath 2
-* REMOVEFROMPATH <object name>
-    * Removes the specified object from the current path it is following
-    * Example: REMOVEFROMPATH NewCar
-* PAUSE
-    * Pauses the scene
-    * Clicking the resume UI button will allow the scene to continue playing.
+# Keyword documentation: #
+## INCLUDE <filename\>
+* Marks the given text file as a reference, allowing its function to be used with the CALL command
+* **Note:** gets text file by name from `Assets/Text Files` folder
+* Example: `INCLUDE Reference.txt`
+## FUNCTION <function name\>
+* Marks the start of the function bounds
+* Example: `FUNCTION Main`
+## END <function name\>
+* Marks the end of the function bounds
+* Example: `END Main`
+## TIME <value\>
+* Marks the timestamp for all the commands 
+* **Note:** Any command before the first TIME command will have a timestamp of 0
+* Examples:
+    * `TIME 1`
+    * `TIME 3.6`
+## CREATE <object name, prefab name\> _<x position, y position, z position\>_
+* **Note:** gets prefab by name from `Assets/Resources/Prefabs` folder
+* Examples: 
+    * `CREATE NewCar Car`
+    * `CREATE NewCar Car 0 0 5`
+## DESTROY <object name\>
+* Removes the first object with the given name from the scene
+* Example: `DESTROY NewCar`
+## SETOBJECELL <object name, cell name, value(s)\>
+* Sets the value of the specified cell to the specified value instantaneously
+* valid cell names:
+    * Transform.position (x, y, z)
+        * Transform.position.x 
+        * Transform.position.y
+        * Transform.position.z
+    * Transform.rotation (x, y, z)
+        * Transform.rotation.x
+        * Transform.rotation.y
+        * Transform.rotation.z
+    * Transform.scale (x, y, z)
+        * Transform.scale.x OR length
+        * Transform.scale.y OR height
+        * Transform.scale.z OR width
+    * Renderer.material.color (r, g, b)
+        * **Note:** all values between 0 and 1, default is 1
+        * red
+        * green
+        * blue
+        * alpha OR transparency
+    * Animator
+        * **Note:** gets animator controller by name from `Assets/Resources/Animators` folder
+* Examples:
+    * single value - `SETOBJCELL Car Transform.rotation.y 90`
+    * three values - `SETOBJCELL Car Transform.rotation 90 90 90`
+    * animator - `SETOBJCELL Car Animator SpinOut`
+## DYNUPDATECELL <object name, cell name, duration(seconds)\> FROM <initial value(s)\> TO <final value(s)\>
+* Sets the value of the specified cell from the initial value to the final value over the duration
+* valid cell names:
+    * Transform.position (x, y, z)
+        * Transform.position.x 
+        * Transform.position.y
+        * Transform.position.z
+    * Transform.rotation (x, y, z)
+        * Transform.rotation.x
+        * Transform.rotation.y
+        * Transform.rotation.z
+    * Transform.scale (x, y, z)
+        * Transform.scale.x OR length
+        * Transform.scale.y OR height
+        * Transform.scale.z OR width
+    * Renderer.material.color (r, g, b)
+        * **Note:** all values between 0 and 1, default is 1
+        * red
+        * green
+        * blue
+        * alpha OR transparency
+* Examples:
+    * single value - `DYNUPDATECELL Car Transform.position.x 2 FROM 0 TO 10`
+    * three values - `DYNUPDATECELL Car Transform.position 2 FROM 0 0 0 TO 10 5 0`
+## MOVE <object name, path name, duration>
+* Moves the specified object along the specified path, over the duration
+* Example: `MOVE NewCar CurvyPath 2`
+## REMOVEFROMPATH <object name>
+* Removes the specified object from the current path it is following
+* Example: `REMOVEFROMPATH NewCar`
+## PAUSE
+* Pauses the scene
+* Clicking the resume UI button will allow the scene to continue playing.
 
-## Creating Path Segments ##
+# Creating Path Segments #
 To create a Path segment in the unity editor, we use Path Creator Assets by Sebastian Lague[1].
 
 ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/path_screenshot.png)
@@ -116,7 +113,7 @@ To create a Path segment in the unity editor, we use Path Creator Assets by Seba
 
     a. Control Spacing: adjust the look of the path by controlling all the control points at the same time.
 
-    b. Closed Path: Checking off this path will create a close path all anchor points will be connected to another
+    b. Closed Path: Checking off this path will create a closed path; all anchor points will be connected to another
 
     c. Enable Transform: Will allow the path to be controlled by:
 
@@ -130,7 +127,7 @@ To create a Path segment in the unity editor, we use Path Creator Assets by Seba
 
 Path segment concatenation using the PATH command has not been implemented yet.
 
-## Scene Controller ##
+# Scene Controller #
 * Camera:
     * The main camera’s position can be controlled by the directional buttons in the bottom-right corner of the screen (or via the arrow keys or WASD keys on a computer), and its viewing angle can be adjusted by clicking/tapping and dragging along the screen.
     * The “Reset Camera” button restores the camera’s default position and viewing angle.
@@ -139,7 +136,7 @@ Path segment concatenation using the PATH command has not been implemented yet.
 * Pause/Resume:
     * Clicking this button will toggle all animations in the scene between paused and playing states.
 * Playback Speed:
-    * Interacting with this will display a list of speeds. This will change the playback speed of the entire scene and all animations within it.
+    * This dropdown will change the playback speed of the entire scene and all animations within it.
 * Slider:
     * Adjusting the slider will control the timeline of the animation. The scene will always be unpaused after changing the time, and the scene will only change time once the slider is let go.
 
