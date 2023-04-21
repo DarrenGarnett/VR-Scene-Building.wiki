@@ -140,6 +140,6 @@ Path segment concatenation using the PATH command has not been implemented yet.
 * Slider:
     * Adjusting the slider will control the timeline of the animation. The scene will always be unpaused after changing the time, and the scene will only change time once the slider is let go.
 
-### External Sources ###
+# External Sources
 
 [1] Lague, S (2019) Bézier Path Creator asset package (Version 1.2) [Source Code]. [https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082](https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082)
