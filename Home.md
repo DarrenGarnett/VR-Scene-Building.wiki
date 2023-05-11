@@ -1,7 +1,7 @@
 # Example input text file: #
 ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/example_text_file.png)
 
-The first, capitalized parameters in each command are the built-in keywords that the program recognizes. Additional parameters are specific to the function, and can vary in size. Please read the function documentation below for more information. Lines containing // will be ignored, as well as empty lines. Commands are sorted by time, and will be executed in that order.
+The first, capitalized parameters in each command are the built-in keywords that the program recognizes. Additional parameters are specific to the function, and can vary in size. Please read the function documentation below for more information. Lines containing `//` will be ignored, as well as empty lines. Commands are sorted by time, and will be executed in that order.
 
 # Keyword documentation: #
 ## INCLUDE <filename\>
