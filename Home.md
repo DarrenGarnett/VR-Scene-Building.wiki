@@ -1,4 +1,6 @@
 # Getting Started: #
+* Ensure you have a main.txt file in `Assets/Text Files` with a function named main.
+    * This is where the parsing will always start
 
 # Example input text file: #
 ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/example_text_file.png)
