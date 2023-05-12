@@ -1,4 +1,4 @@
-# Getting Started: #
+# Starting Point: #
 * Ensure you have a main.txt file in `Assets/Text Files` with a function named main.
     * This is where the parsing will always start
 
