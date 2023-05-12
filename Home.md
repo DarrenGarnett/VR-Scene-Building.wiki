@@ -15,7 +15,7 @@ The first, capitalized parameters in each command are the built-in keywords that
 * Marks the end of the function bounds
 * Example: `END Main`
 ## TIME <value\>
-* Marks the timestamp for all the commands 
+* Sets the timestamp for the commands that follow it
 * **Note:** Any command before the first TIME command will have a timestamp of 0
 * Examples:
     * `TIME 1`
