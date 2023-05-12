@@ -79,6 +79,10 @@ The first, capitalized parameters in each command are the built-in keywords that
 * Examples:
     * single value - `DYNUPDATECELL Car Transform.position.x 2 FROM 0 TO 10`
     * three values - `DYNUPDATECELL Car Transform.position 2 FROM 0 0 0 TO 10 5 0`
+## PATH <new path name> <[+/-path segment 1,...]>
+* Creates a new path at (0, 0, 0) by chaining together a variable amount of path segments
+* Each path segment needs a + or - in front of it to indicate whether it should go forwards or backwards
+* Tip: use SETOBJCELL on the new path to move it to the coordinates of the object you want to move along it
 ## MOVE <object name, path name, duration>
 * Moves the specified object along the specified path, over the duration
 * Example: `MOVE NewCar CurvyPath 2`
