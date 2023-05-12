@@ -52,7 +52,7 @@ The first, capitalized parameters in each command are the built-in keywords that
     * Animator
         * **Note:** gets animator controller by name from `Assets/Resources/Animators` folder
 * Examples:
-    * single value - `SETOBJCELL Car Transform.rotation.y 90`
+    * single value - `SETOBJCELL Car height 2`
     * three values - `SETOBJCELL Car Transform.rotation 90 90 90`
     * animator - `SETOBJCELL Car Animator SpinOut`
 ## DYNUPDATECELL <object name, cell name, duration(seconds)\> FROM <initial value(s)\> TO <final value(s)\>
@@ -88,6 +88,11 @@ The first, capitalized parameters in each command are the built-in keywords that
 ## PAUSE
 * Pauses the scene
 * Clicking the resume UI button will allow the scene to continue playing.
+## LOOKAT <object name>
+* Sets the viewing camera to follow the specified object
+* You can still press the change camera button to switch targets
+* **Note:** An object can only be targeted if it has a renderer component(since bounds are required).
+* Example: `LOOKAT NewCar`
 
 # Creating Path Segments #
 To create a Path segment in the unity editor, we use Path Creator Assets by Sebastian Lague[1].
