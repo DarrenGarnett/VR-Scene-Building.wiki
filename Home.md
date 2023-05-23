@@ -2,7 +2,7 @@
 * Download the repository as a zip file.
 * Extract the file at a desire location.
 * Launch Unity
-* Within go to Project -> Open. Select the folder extracted from the zip file.
+* Within Unity go to Project -> Open. Select the folder extracted from the zip file.
 
 # Starting Point: #
 * Ensure you have a main.txt file in `Assets/Text Files` with a function named main.
