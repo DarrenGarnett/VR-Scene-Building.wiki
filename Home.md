@@ -4,6 +4,12 @@
 * Launch Unity
 * Within Unity go to Project -> Open. Select the folder extracted from the zip file.
 
+# Text File Formating: #
+* FUNCTION nameOfChoice
+* ...scenes you would like to create
+* TIME # 
+* END nameOfChoice
+
 # Starting Point: #
 * Ensure you have a main.txt file in `Assets/Text Files` with a function named main.
     * This is where the parsing will always start
