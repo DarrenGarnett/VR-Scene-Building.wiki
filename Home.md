@@ -93,9 +93,10 @@ The first, capitalized parameters in each command are the built-in keywords that
 * Creates a new path at (0, 0, 0) by chaining together a variable amount of path segments
 * Each path segment needs a + or - in front of it to indicate whether it should go forwards or backwards
 * Tip: use SETOBJCELL on the new path to move it to the coordinates of the object you want to move along it
-## MOVE <object name, path name, duration>
+## MOVE <object name, path name, duration> (optional: ROTATION <x, y, z>)
 * Moves the specified object along the specified path, over the duration
 * Example: `MOVE NewCar CurvyPath 2`
+* **Note:** Prefabs have an inherent rotation, so you may need an offset to make them face forward on the path. This can be done with the optional section of this command.
 ## REMOVEFROMPATH <object name>
 * Removes the specified object from the current path it is following
 * Example: `REMOVEFROMPATH NewCar`
