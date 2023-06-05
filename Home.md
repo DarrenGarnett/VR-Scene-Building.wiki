@@ -3,6 +3,11 @@
 * Extract the file at a desire location.
 * Launch Unity
 * Within Unity go to Project -> Open. Select the folder extracted from the zip file.
+* Once it is open, you should go into Assets/Scenes and select Demo
+* This scene will have some objects initialized:
+    * SceneBase contains all the objects, cameras, scripts, and interfaces(Do not delete them).
+    * Initial Objects contains some objects initialized before runtime, you can use them, delete them, or do something similar.
+    * The rest below are some example path segments, which you can use, remove, or edit to your liking.
 
 # Text File Formating: #
 * FUNCTION nameOfChoice
@@ -32,7 +37,9 @@ The first, capitalized parameters in each command are the built-in keywords that
 * Example: `END Main`
 ## TIME <value\>
 * Sets the timestamp for the commands that follow it
-* **Note:** Any command before the first TIME command will have a timestamp of 0
+* **Notes:** 
+    * Any command before the first TIME command will have a timestamp of 0
+    * The final command sets the duration of the scene, at which all execution and running commands will stop. This means that if you set a command to run over time, there will need to be at least one valid command that is called at or past when its duration would end.
 * Examples:
     * `TIME 1`
     * `TIME 3.6`
