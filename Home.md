@@ -183,6 +183,6 @@ Path segment concatenation using the PATH command has not been implemented yet.
 
 [4] Polygrunt Studios (2020) POLYGRUNT - Construction Vehicles (Version 1.1) [Assets] [https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
 
-[5] ZAKMAN (2022) Rock_Pack (Version 1.1) [Assets] [https://assetstore.unity.com/packages/3d/environments/landscapes/rock-pack-210536](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
+[5] ZAKMAN (2022) Rock_Pack (Version 1.1) [Assets] [https://assetstore.unity.com/packages/3d/environments/landscapes/rock-pack-210536](https://assetstore.unity.com/packages/3d/environments/landscapes/rock-pack-210536)
 
-[6] Synty Studios (2023) Simple Town Lite - Cartoon Assets (Version 1.0) [Assets] [https://assetstore.unity.com/packages/3d/simple-town-lite-cartoon-assets-43480](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
+[6] Synty Studios (2023) Simple Town Lite - Cartoon Assets (Version 1.0) [Assets] [https://assetstore.unity.com/packages/3d/simple-town-lite-cartoon-assets-43480](https://assetstore.unity.com/packages/3d/simple-town-lite-cartoon-assets-43480)
