@@ -176,3 +176,8 @@ Path segment concatenation using the PATH command has not been implemented yet.
 # External Sources
 
 [1] Lague, S (2019) Bézier Path Creator asset package (Version 1.2) [Source Code]. [https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082](https://assetstore.unity.com/packages/tools/utilities/b-zier-path-creator-136082)
+[2] A dog's life software (2021) Outdoor Ground Textures (Version 1.2.1) [Assets] [https://assetstore.unity.com/packages/2d/textures-materials/floors/outdoor-ground-textures-12555#description](https://assetstore.unity.com/packages/2d/textures-materials/floors/outdoor-ground-textures-12555#description)
+[3] ESsplashkid (2018) Bulk Container (Version 1.0) [Assets] [https://assetstore.unity.com/packages/3d/props/industrial/bulk-container-110387](https://assetstore.unity.com/packages/3d/props/industrial/bulk-container-110387)
+[4] Polygrunt Studios (2020) POLYGRUNT - Construction Vehicles (Version 1.1) [Assets] [https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
+[5] ZAKMAN (2022) Rock_Pack (Version 1.1) [Assets] [https://assetstore.unity.com/packages/3d/environments/landscapes/rock-pack-210536](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
+[6] Synty Studios (2023) Simple Town Lite - Cartoon Assets (Version 1.0) [Assets] [https://assetstore.unity.com/packages/3d/simple-town-lite-cartoon-assets-43480](https://assetstore.unity.com/packages/3d/vehicles/land/polygrunt-construction-vehicles-168884)
