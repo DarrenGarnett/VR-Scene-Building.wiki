@@ -38,7 +38,7 @@ The first, capitalized parameters in each command are the built-in keywords that
     * `CALL Main`
     * `CALL NewFunction 4`
 * **Notes:** 
-    * Make sure that you have the necessary include statement(s), or it will not be able to find the desired function.
+    * Make sure that you have the necessary include statement, or it will not be able to find the desired function.
     * When no FUNCTION or END is specified in a file, you can call that file is by its name.
         * Example: Want to use what is in func.txt -> `CALL func`
 ## TIME <value\>
