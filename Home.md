@@ -33,12 +33,14 @@ The first, capitalized parameters in each command are the built-in keywords that
 * **Note:** This is optional, the upper bound will be assumed to be the last command of the file if not used.
 ## CALL <function name\> (optional: <timeMultiplier>)
 * Adds the contents of the function with the given name starting at the current time, optionally at a different pace.
-* **Note:** Make sure that you have the necessary include statement(s), or it will not be able to find the desired function.
+* **Notes:** 
 * Examples: 
     * `CALL Main`
     * `CALL NewFunction 4`
-* **Note:** When no FUNCTION or END is specified in a file, you can call that file is by its name.
-    * Example: Want to use what is in func.txt -> `CALL func`
+* **Notes:** 
+    * Make sure that you have the necessary include statement(s), or it will not be able to find the desired function.
+    * When no FUNCTION or END is specified in a file, you can call that file is by its name.
+        * Example: Want to use what is in func.txt -> `CALL func`
 ## TIME <value\>
 * Sets the timestamp for the commands that follow it
 * **Notes:** 
