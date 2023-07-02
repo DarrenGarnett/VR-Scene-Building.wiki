@@ -9,15 +9,9 @@
     * Initial Objects contains some objects initialized before runtime, you can use them, delete them, or do something similar.
     * The rest below are some example path segments, which you can use, remove, or edit to your liking.
 
-# Text File Formatting: #
-* FUNCTION nameOfChoice
-* ...scene you would like to create
-** TIME # 
-* END nameOfChoice
-
 # Starting Point: #
-* Ensure you have a main.txt file in `Assets/Text Files` with a function named main.
-    * This is where the parsing will always start
+* Ensure you have a main.txt file in `Assets/StreamingAssets/Text Files` with a function named main.
+    * This is where the parsing will start
 
 # Example input text file: #
 ![](https://web.engr.oregonstate.edu/~kopchom/CS_46X/example_text_file.png)
@@ -27,19 +21,21 @@ The first, capitalized parameters in each command are the built-in keywords that
 # Keyword documentation: #
 ## INCLUDE <filename\>
 * Marks the given text file as a reference, allowing its function to be used with the CALL command
-* **Note:** gets text file by name from `Assets/Text Files` folder
+* **Note:** gets text file by name from `Assets/StreamingAssets/Text Files` folder
 * Example: `INCLUDE Reference.txt`
 ## FUNCTION <function name\>
 * Marks the start of the function bounds
 * Example: `FUNCTION Main`
+* **Note:** This is optional, the lower bound will be assumed to be the first command of the file if not used.
 ## END <function name\>
 * Marks the end of the function bounds
 * Example: `END Main`
+* **Note:** This is optional, the upper bound will be assumed to be the last command of the file if not used.
 ## TIME <value\>
 * Sets the timestamp for the commands that follow it
 * **Notes:** 
     * Any command before the first TIME command will have a timestamp of 0
-    * The final command sets the duration of the scene, at which all execution and running commands will stop. This means that if you set a command to run over time, there will need to be at least one valid command that is called at or past when its duration would end.
+    * The final TIME command sets the duration of the scene, at which all execution and running commands will stop. Make sure to have at least one or there will be no time for anything to run.
 * Examples:
     * `TIME 1`
     * `TIME 3.6`
@@ -109,7 +105,7 @@ The first, capitalized parameters in each command are the built-in keywords that
 ## MOVE <object name, path name, duration> (optional: ROTATION <x, y, z>)
 * Moves the specified object along the specified path, over the duration
 * Example: `MOVE NewCar CurvyPath 2`
-* **Note:** Prefabs have an inherent rotation, so you may need an offset to make them face forward on the path. This can be done with the optional section of this command.
+* **Note:** Prefabs have an inherent rotation, so you may need an offset to make them face forward on the path. This can be done with either the optional section of this command or using SETOBJCELL.
 ## REMOVEFROMPATH <object name>
 * Removes the specified object from the current path it is following
 * Example: `REMOVEFROMPATH NewCar`
@@ -158,15 +154,13 @@ To create a Path segment in the unity editor, we use Path Creator Assets by Seba
 
       * Scale
 
-Path segment concatenation using the PATH command has not been implemented yet.
-
 # Viewing Controls #
 * Camera:
-    * The main camera’s position can be controlled by the directional buttons in the bottom-right corner of the screen (or via the arrow keys or WASD keys on a computer), and its viewing angle can be adjusted by clicking/tapping and dragging along the screen.
+    * The main camera’s position can be controlled by the arrow keys or WASD keys on a computer, and its viewing angle can be adjusted by clicking/tapping and dragging along the screen.
     * The “Reset Camera” button restores the camera’s default position and viewing angle.
 * Change Camera:
     * Clicking this button will switch the camera to follow behind objects in the scene that have the “Player” tag applied to them. The camera will cycle through all such objects before returning to the main camera.
-* Pause/Resume:
+* Pause/Play:
     * Clicking this button will toggle all animations in the scene between paused and playing states.
 * Playback Speed:
     * This dropdown will change the playback speed of the entire scene and all animations within it.
