@@ -9,10 +9,10 @@
     * Initial Objects contains some objects initialized before runtime, you can use them, delete them, or do something similar.
     * The rest below are some example path segments, which you can use, remove, or edit to your liking.
 
-# Text File Formating: #
+# Text File Formatting: #
 * FUNCTION nameOfChoice
-* ...scenes you would like to create
-* TIME # 
+* ...scene you would like to create
+** TIME # 
 * END nameOfChoice
 
 # Starting Point: #
